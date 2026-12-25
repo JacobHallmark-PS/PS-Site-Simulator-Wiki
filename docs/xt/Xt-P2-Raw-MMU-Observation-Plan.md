@@ -1,0 +1,39 @@
+# P2 raw MMU observation proposal
+
+The closed physical diagnostic proves original code correspondence at the independently verified physical APP section base54972448. It does not locate the live AI3 or fuel data. The existing software6xx HMP output has EPN and validity but omits PTE0/PTE1/RPN and HID2. The new proposal exposes those original fields without invoking QEMU's debug translation path.
+
+The exact current parent is the two-way source tree and actual9715 descriptor, executable46e5dfe9d4a202543a450e2cace14c47e1ded2cc86a1dbd09dc182615ca40404 and manifest91680f1182502904e4725b487533b119ce3ff44955c5cb19baedaeb8edcf5062. Nothing is applied or compiled. The separate proposed namespace is `raw-mmu-sixxx-first`.
+
+The source proposal changes only `target/ppc/monitor.c` and preserves its complete original byte inverse. Existing `info tlb` output remains in place. Only exact `XT_RESEARCH_RAW_MMU=1` adds the raw records. No startup observer, instruction callback, guest memory write, TLB fill, debug translation, virtual-clock change or IRQ change is introduced.
+
+The source-only receipt is `artifacts/xt-research/qemu/profiles/raw-mmu-sixxx-source-agent-first/result.json`, SHA da50af436acf0c2eeb2cee1b0a83576ec8cb25bb56f101d8e4471f5083556356. Its retained preview and original monitor source are adjacent. The generator is `scripts/emulator/xt/experiments/prepare-xt-raw-mmu-sixxx-source.py`, SHA1ce05bd5ec42a4a7357f716db80af187b29afc4326003763f7a0b7e9c285b4c4. The C fragment is `scripts/emulator/xt/helpers/xt-raw-mmu-sixxx-monitor.c.inc`, SHA60ac4142ffedfbf5839099fb6b0a75894f33462ba3a2c8ed9ca6f662f4c7d8db.
+
+## Ownership and coherency
+
+The original HMP handler obtains a CPU through `mon_get_cpu_env`. That accessor calls `cpu_synchronize_state`, but the current TCG accelerator has no synchronization callback. MTTCG executes guest instructions with the BQL released, so the ordinary HMP dump is not an atomic snapshot merely because its caller holds BQL.
+
+The proposed extension uses the original `run_on_cpu` work queue once per explicitly requested HMP observation. The callback verifies actual CPU0, matching original native CPU-thread and callback-thread IDs, BQL ownership and exact software6xx64/2/32 plus eight-BAT geometry. It copies only original scalar fields and arrays into bounded local storage. The original CPU work completion uses release/acquire publication; main-thread formatting starts after that completion and never reads the live environment again.
+
+The audited original MTTCG loop processes queued work with BQL held, outside guest execution. BQL also serializes the original main-loop state changes. This establishes ownership for the local per-CPU copy in this selected singleCPU path. It does not establish an atomic RAM sample or prove that the mapping remains unchanged when later physical bytes are read.
+
+The original queue uses `cpu_exit` to reach its work callback. That is a host scheduling perturbation and can affect pacing. The observer remains a diagnostic and must stay out of unsampled capacity trials. The original work wait can block until the CPU services it; the existing owned host timeout and cleanup gates remain required. A guest parked inside an experimental clock-barrier wait is not assumed to service this work. The first actual observation gate should use the original finite free-running diagnostic and must preserve this limitation for later coordinator integration.
+
+## Translation scope
+
+`scripts/emulator/xt/xt_raw_mmu_sixxx.py` parses one complete179-record proposed suffix, bounded to128KiB. It validates CPU ownership, time bracket order, exact geometry, ordered SR/BAT/TLB rows, raw EPN alignment, the literal PTE1-derived RPN mask and the final extent marker. It retains the complete reply hash and original LF/CRLF terminator type. It rejects partial, duplicate, foreign, extra or inconsistent records.
+
+Its offline load/fetch selector follows the pinned original `ppc_real_mode_xlate`, `get_bat_6xx_tlb`, `mmu6xx_get_physical_address`, `ppc6xx_tlb_getnum`, `ppc6xx_tlb_check`, `ppc_hash32_key` and `ppc_hash32_prot` rules. It uses captured MSR IR/DR/PR, captured HID2 for four-versus-eight BAT selection, first BAT matching order, raw segment type/NX/VSID/key, abbreviated page index, original set/way order, EPN, PTE validity/secondary/VSID/API and original permission checks. A first matching denied BAT falls back to the original segment path; a later BAT is not substituted. A direct-store branch is unavailable for the supported debug-style load/fetch observation. No store adapter is provided.
+
+The selector reads every extent page separately and requires contiguous observed physical bytes within the selected128MiB RAM. It never sets accessed/changed flags or miss registers. RPN comes only from a valid permitted matching original PTE1, never from an EPN, hashed-table base, linked section base or expected address. A returned available projection describes the captured CPU-owned copy only. Even equal before/after projections do not prove intervening stability or give plant authority.
+
+The constructed source controls passed69 checks: literal framing and ownership failures, VSID/API/validity/secondary failures, indexed way order, separate code/data banks, original privilege/key/PP and NX behavior, BAT order and HID2, denied-BAT fallback, extent continuity and RAM bounds. The receipt is `artifacts/xt-research/qemu/profiles/raw-mmu-sixxx-source-controls-agent-first/result.json`, SHA63a45888fadf7c5b60681c025c1065c2e13f9d331ab8e5603f69c90a322ca3b3. These are constructed source controls, not C compilation or actual MMU observations.
+
+## Preserved closed physical evidence
+
+The actual physical probe is `p2-auxiliary-physical-mmu-native-root-first/result.json`, SHA4aaa84e73b73f2349c3b9e647d687e74c7db9396c8f696326ac9f0cd10ed3d0e. All five original terminal comparisons, private NAND, activation/source and owned lifetime gates passed. The closed progress raw SHA is b588c6e4d3e4a52162cfa4270af51897359a30439f8691414b424f3eb0234e62.
+
+The strict literal HMP framing successor parses all18 captured CRLF pairs offline. The original helper's formatting refusal and original native availability remain preserved. Seventeen original function masks and667 original HA/LO pairs established independent linked section/COMMON bases. AI3's selected producer EA is the verified `mr_r` base60588216 plus the original source offset27872, giving60616088. Two individual snapshots have DR clear and therefore follow the original real-mode branch, but each later read bracket is translated and lacks a first-four BAT match. None of the eight before/after AI3 projections agrees as available. A resident data TLB EPN covers the address, but this closed output contains no PTE0/PTE1/RPN. Nothing in the new proposal adds those missing fields retrospectively.
+
+The closed reduction receipt is `p2-auxiliary-closed-physical-HMP-reduction-agent-second/result.json`, SHA033ae82648fe551a97caf615b5ca1de39f479192360983eaa5cfa1cc58517d81, with18 parser/owner/geometry controls. A mistaken first offline assertion that every individual projection must be unavailable is separately preserved in refusal c097ccf2be77cf7b5ecc320a61c967c18cde017a07e274d316845a891fb59c93. The narrow successor retains those two literal real-mode observations and requires matching read brackets.
+
+Before actual raw fields can be accepted, independent source/API review, a fresh complete parent copy, exact one-leaf apply, an own full none/O3/LTO build and actual compiler/runtime binding are required. Original default-off/absent and enabled state, NAND, terminal and EOF gates must pass. Future raw observations must also bind their actual QMP request, child/socket owner and panel guest-time brackets. Sensor routing, executed SPI response order, board transfer function and engineering calibration remain unresolved.

@@ -1,0 +1,44 @@
+# 0.63-exp generator workspace
+
+29 September 2026. Scores unchanged: Woodward 70.50, Beckwith 77.25.
+
+The Walmart easYgen page is an equipment workspace. The controller face is the existing `FrontPanelView`. The page reads the plant, the comms kernel and the sequence-of-events list. Protection pickups and transfer timers are unchanged.
+
+- The shared left rail is the application and equipment browser. It keeps Site, Equipment, Diagnostics and Setup visible together, opens the existing pages, and gives the Walmart easYgen page Generator 1 / WW01 and Generator 2 / WW02 children that switch the existing generator selection. The duplicate horizontal page strip is removed.
+- The GCC strip is the door selector, RUN / OFF / AUTO, and the generator-breaker pilot lights. CLOSED is a red lens and OPEN is a green lens, following the simulator convention that green means de-energized and safe; their illuminated states are complements of the breaker position. The AASB service disconnect is not on this strip.
+- The controller carries a restrained blue-black equipment halo, and its online state is anchored immediately outside the upper-right bezel. The GCC selector uses the physical rotary relationship—OFF above the knob, RUN left and AUTO right—with aligned labels, plate screws and illuminated-lens glow.
+- The device, GCC strip and engineering band are a top-packed equipment assembly. At 1920 × 1552 and other tall workstation sizes, the shared chrome uses a large-density layout with a wider site tree and inspector, a larger controller and GCC strip, larger engineering values and command targets, and the complete sequence-of-events pane in the remaining lower region. Compact windows retain the constrained layout.
+- Start, stop, mode and breaker commands stay on the easYgen face and the instructor console. The bench-ROM toggle and controller-file link stay in a compact simulator group beside the page identity at full width and collapse at constrained width.
+- Engine, electrical, breaker, communications and event values come from the running plant. DEF is the Destin Volvo tank input and stays unavailable until that input is published. Fuel is shown where the site wiring has the fuel analog. Addresses are the monitoring-workbook map. The load-share line is parameter 8950 and the 0x500+node frame the kernel emits.
+- The shared application chrome is restyled rather than replaced; Publix pages and the simulation engine are unchanged. Dark theme selection and status colors are blue, green, amber and red. Device faces keep their hardware colors.
+- The shared instructor console opens as an animated bottom drawer over the workspace. The navigation button, Ctrl+E, and the drawer's Hide button close it back into the lower edge; no separate window or permanent right-side dock is created. The same drawer is used by every site pack.
+- The named exercise home screen is retired. After the site and its real configuration options are selected, Walmart opens on the measured normal 572 kW Destin or 669 kW 5809 variables and Publix follows its supplied analog trace. No outage, transfer request, alarm, or fault is scheduled at launch; the instructor chooses faults from the live drawer as needed. Restart returns to the same normal-variable source with all injected faults cleared.
+- The workspace keeps the faceplate as the largest object at the normal 1680 × 960 operating size. The shared navigation rail and device inspector occupy their own full-height columns; the engineering band no longer covers either one. At constrained window sizes the engineering band collapses before the controller face can be clipped.
+- The right inspector carries the selected controller identity, live plant status, immediate one-line and the most recent plant events. The global sequence-of-events pane remains the complete chronological record in the shared application chrome.
+- The shared header uses the PowerSecure / PS-Site-Simulator identity, actual site metadata, network state, simulation state and clock. It remains the same `MainWindow.xaml` chrome used by every site pack.
+- The generator view uses the reference composition directly: compact metadata header, persistent left application/equipment tree and simulator tools, central device/GCC workspace, bottom engineering band and full-height right inspector. The complete SOE pane collapses in the normal and compact generator layouts because the inspector carries recent live events; the tall workstation layout restores the complete shared pane below the equipment assembly.
+- The right inspector keeps selected-device identity as text and uses the available width for compact generator commands. Device-type glyphs live in the left navigation tree, where they help scanning. The commands call the same `FrontPanelModel` / `Plant.PanelBreaker` paths as the physical face and retain their mode, keypad, protection and synchronization interlocks; they do not manufacture equipment state.
+
+Version is 0.63-exp in `scripts/build-version.txt`, both parity ledgers, the three pack manifests, README, About, and the handoff.
+
+## Reference-layout refinement
+
+29 September 2026. The supplied visual reference guides the application layout only; its sample site, devices and telemetry are not site evidence.
+
+The shared top navigation is visible again, and sidebar buttons honour their left alignment. The dark AppTheme palette uses blue-green surfaces and blue selection. The Walmart controller has a separate title row and scales within the available centre region, with the physical GCC strip and four engineering cards below it. The inspector includes a live thumbnail of the existing faceplate, source-backed identity, existing commands, status, one-line and events. Bench ROM and Files sit inside Selected Device at full width. Compact widths reduce label columns and thumbnail size, and the shared Fault Injection button fits the narrow rail. Secondary commands follow the light or dark foreground palette.
+
+The existing device face and physical GCC colours are retained. No simulation logic, protection values, transfer timers, site configurations or parity scores change in this refinement.
+
+Validation: the default build passed the parity checks, both Publix pack verifications, UI verification and clock verification. After the final light-theme foreground correction, compilation, UI verification and clock verification passed again. Rendered views were inspected at 1100 × 740, 1680 × 960 and 1920 × 1552, with light and dark checks at the normal size. The full regression suite was not run for this presentation-only refinement.
+
+## Publix shared workspace
+
+29 September 2026. Publix new switchgear now mounts the same EquipmentWorkspace as Walmart. The header, generator selection, device thumbnail, commands, inspector cards, engineering band, theme, event-pane sizing, Files navigation and Fault Injection drawer follow the shared app flow. Its P2 face, Weintek HMI, SEL relay and switchgear door remain the existing site replicas.
+
+The workspace accepts site controls rather than copying Walmart's GCC hardware into Publix. Start, Stop and Auto select the already-modelled SCS Engine run, Off and Auto positions; the SCS and MSS choices remain visible below the face. Publix's 52-G remains controlled by the installed transfer sequence, so the direct breaker command is disabled and labelled Site Sequenced. A configuration change remounts the workspace and preserves the selected page. The app One-Line tab displays the existing utility / 52-M and CAT / 52-G branches and live store load; no new equipment is introduced.
+
+Readings come from the Publix plant and packed P2 profile. CAT communications remain hardwired; no Comms page, IP address, or CAN node is added. Oil pressure, coolant and battery remain unavailable in the workspace because the existing Publix model does not publish those measurements. The Toolkit row reflects bridge availability. Project number and phase stay unresolved in the header. The prototype reference is layout guidance, not site evidence.
+
+This changes presentation and bindings to existing operator actions, not protection pickups, transfer timers or controller sequencing. Parity scores and the build version are unchanged.
+
+Validation: the standard build passed both Publix pack suites, Walmart UI verification, clock verification and parity ledger checks. New Publix checks cover shared workspace mounting, Start/Stop/Auto switch bindings, the sequenced-breaker restriction, Files navigation, One-Line navigation, event-pane restoration, site header identity, fault-drawer expansion and configuration changes preserving equipment context. Final label contrast and LTP/OTT casing refinements were compiled and visually checked. No full regression run was required for these presentation changes.

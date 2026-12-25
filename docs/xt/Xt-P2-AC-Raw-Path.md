@@ -1,0 +1,61 @@
+# Original P2 AC sample path
+
+This bounded, read-only investigation extends the previously captured [peripheral and DMA evidence](Xt-Runtime-Capacity.md), [linked transport](Xt-Dma-Current-Integration.md) and [GPT boundary](Xt-Gpt-Current-Integration.md). It establishes original software sample packing, correction fields and producer/consumer constraints. It changes no source, guest, storage or measurement. No native run, build, full RAM scan or physical conversion was performed.
+
+Evidence is `artifacts/xt-research/qemu/profiles/p2-ac-word-path-static-agent-first/result.json`. The report contains complete original/runtime bytes and hashes of fourteen sized application functions, exact relocations, named pointer-load instructions, selected raw fields and the earlier descriptor capture. The application is `EG3500XTP2.out`, SHA-256 `baff2fe04b8cf173ea73259c9486389ad08e5d5e05ef3d15af87f25bf4994f13`; kernel identity is `2770fbc023cfc6e6e233a084a0474f2dc06a885362980b300cc5239ceb126f3d`.
+
+Three existing application anchors revalidate executable section eleven at `0x0346d020`. Complete nonrelocated bytes of each selected function match the independently verified prior `p2-profile-nand-execution-repeat-save/execution.ram`, SHA-256 `75ebac9d0acd659a9669ceee2c727447b8b74582b0276ae7902003d2ba7d56d0`. Named original HA/LO relocations are then decoded from their actual runtime instructions. All RAM reads total 13,666 bytes. The full RAM hash is inherited from existing independent provenance; this prior snapshot is not a new AC runtime, physical trace or current plant state.
+
+The earlier twenty-second capture selects the older AC path: both `PCB1_ADS816x_in_use` and `PCB2_ADS816x_in_use` are zero. The existence of newer ADS816x routines does not identify the installed converter. Both selected transmit descriptors contain nine actual halfwords: `ADC4 ABC4 A9C4 A7C4 A5C4 A3C4 A1C4 0000 AFC4`. The previous AD7689-style command interpretation remains a protocol hypothesis; neither component identity nor response/channel pipeline follows from it alone.
+
+The selected 84-byte original configuration region at section twenty+`0xc02e4` matches prior RAM exactly, SHA-256 `39ba7f266aefde39353158b798329306d7e7856b1f557be6aa3611c3e12240da`. This region contains the twenty-byte AC configuration and four FIFO descriptors. Original `PgxSpiFillCfgDscr` produces SICR `0x0280c000` and original `PSC_Open_NoFifoSizeAddr` writes that actual descriptor into the PSC. The format field is mode two. Original `PgxSpiGetData`'s mode-two branch reads `lhz` at the RX data register and stores `sthx`, advancing two bytes without a tag, alignment shift or byte swap. Continuous acquisition uses the DMA source at that same RX register and the configured two-byte transfer widths.
+
+| Earlier captured DMA channel | Source | Destination | Transfer/stride | Major count and reload |
+| --- | --- | --- | --- | --- |
+| 2 | PSC2 RX `0x800112fc` | Actual ADC1 buffer | 16-bit; source offset 0, destination +2; minor 18 bytes | CITER/BITER 10,000; source last 0; destination last −180,000 |
+| 3 | PSC3 RX `0x800113fc` | Actual ADC2 buffer | 16-bit; source offset 0, destination +2; minor 18 bytes | CITER/BITER 10,000; source last 0; destination last −180,000 |
+| 15 | Nine-word ADC2 command buffer | PSC3 TX `0x800113bc` | 16-bit; source +2, destination offset 0; minor 18 bytes | CITER/BITER 1; source last −18; major link disabled |
+| 34 | Nine-word ADC1 command buffer | PSC2 TX `0x800112bc` | 16-bit; source +2, destination offset 0; minor 18 bytes | CITER/BITER 1; source last −18; CSR `0x0f20` links channel 15 |
+
+All four descriptor attributes are `0x0101`, with no modulo addressing. RX CSR is zero: no half/major completion interrupt is configured by these descriptors. The exact earlier twenty-second destination addresses are preserved in the report; they differ from the prior sixty-five-second RAM's allocations and must not become fixed model addresses. In that prior RAM, independent named pointer loads identify ADC1 at `0x03a20510` and ADC2 at `0x0407da78`; both original common symbols declare 180,000 bytes.
+
+Both original RX FIFO descriptors have command 4, alarm 18 bytes and interrupt mask zero. `PSC_Open_NoFifoSizeAddr` ORs command `0x81`, producing RX command `0x85`: FIFO enabled with DMA request enabled, at the complete eighteen-byte alarm. TX command zero becomes `0x81`, leaving TX FIFO DMA requests disabled. Channel 15 is started through channel 34's major-completion link, rather than an invented PSC3 TX alarm request. A producer must respect the configured RX threshold and retire one complete nine-halfword minor loop before advancing CITER.
+
+The original receive words are full big-endian sixteen-bit samples at eighteen-byte frame stride. Original `AC_Filter_and_Correct_ADC` XORs low bit fifteen with `0x8000` only when the named `Convert_AD_from_unsigned_to_signed` word equals one, then uses `extsh`. Flag one converts offset-binary words to signed values; other flag values consume signed two's-complement words directly. Three independent named high/low load pairs locate that word at `0x038f4d4c` in the prior anchored RAM. Its actual value there is zero. The earlier twenty-second report did not capture this word, so the prior value is explicitly scoped to the independently anchored snapshot.
+
+The ordinary correction function multiplies incoming `f1` by original binary32 constants 64 and 256 and truncates through `fctiwz`. It multiplies each signed sample by that integer with original `mullw`, then arithmetic-shifts six bits before continuing its filter. This establishes the actual internal integer conversion, including native truncation and low-word multiplication; it is not evidence of volts or amperes per raw count.
+
+The original `AC_Filter_calc` caller uses halfword lane indices and stride nine. Its named filter destinations establish the following software consumption map; they do not establish physical converter channel, terminal or CT/PT polarity.
+
+| Original named measurement filter | Buffer/lane | Incoming correction field | Original call offsets in section eleven |
+| --- | --- | --- | --- |
+| Generator voltage phases 1/2/3 | ADC1 lanes 1/2/3 | Negative of `up_r+0x30/+0x34/+0x38` | `0x216848/0x216874/0x2168a0` |
+| Generator current phases 1/2/3 | ADC2 lanes 1/2/3 | `up_r+0x04/+0x08/+0x0c` | `0x216984/0x2169ac/0x2169d4` |
+| Mains voltage phases 1/2/3 | ADC1 lanes 6/7/8 | Negative of `up_r+0x60/+0x64/+0x68` | `0x216a50/0x216a7c/0x216aa8` |
+| Optional mains-current path | ADC2 lane 4 | `up_r+0x74` | `0x216b60` |
+| Conditional busbar-voltage path | ADC1 lanes 4/5; ADC2 lane 5 | Negative of `up_r+0x10/+0x14/+0x18` | `0x216c88/0x216cb4/0x216ce0` |
+
+The busbar third-phase pointer is explicitly ADC2, unlike its first two phases. These branches depend on original configuration fields. Lane zero is not used by the listed ordinary filters; it must not be labeled a known pipeline/dummy conversion without converter evidence. Ground-current and alternative filtering branches remain distinct original paths.
+
+Seven named pointer-load pairs identify `up_r` at `0x040b0338` in the prior snapshot. Its actual generator-current fields are `0.9946109056`, `0.9950193167`, `0.9908277988`; generator-voltage fields are `1.0009759665`, `1.0012890100`, `1.0012400150`; mains-voltage fields are `1.0010789633`, `1.0013940334`, `1.0012919903`. These are stored incoming correction fields, not a capture of live `f1` during a native call.
+
+Original `nv_params_init` passes the named `nv_param_data` object and count `0x200` to `WGReadCalibrationData`, then calls `nv_param_update_outputs`. Named runtime loads identify that 512-byte object at `0x039dea70`. Its fields contain the captured calibration values and explicit NaN words; those unavailable rows remain unavailable. The original output function performs 108 direct loads/copies into named `mr_r` fields, and each selected destination word matches its exact source calibration word in prior RAM. The report preserves all source/destination offsets and native instruction locations. This earlier report left the assignment from calibration outputs to `up_r` unresolved; the later [reported-measurement proof](Xt-P2-AC-Reported-Measurements.md) identifies the original selected voltage-gain move instructions and matching fields. The calibration file's indices are not terminal numbers.
+
+Original `MasterClockSched` sets `r3=3` at section-eleven offset `0xa25f0` and calls `Get_GolbalInformation_for_Filtering` at `0xa2600`. Thus the original common processing cursor polls DMA channel three. `DMA5125_LastMajorLoop` reads actual CITER/BITER at descriptor offsets `0x14/+0x1c` and returns `(BITER−20−CITER)` modulo BITER. This keeps a twenty-frame safety margin behind production. The next helper uses the previous end as start, computes `(10000−previous_end+new_end)` modulo 10,000 and caps the available count at 149. It then supplies the original filters' shared start/count fields. Neither function inserts an ADC interrupt or asserts physical sample frequency.
+
+The original Start cursor object at `0x038f1ea4` is independently confirmed by its own relocated load sequence and the section-thirty-two base derived from the three named conversion-flag loads. Ten prior bytes are `26fc00000002460826fc`: start 9,980, available count zero, end 9,980 and raw+4 word 149,000. Count zero establishes no new work for the ordinary filter loop at that snapshot. It does not prove a producer frequency or explain all earlier acquisition behavior. A model must preserve full 18-byte minor completion, actual CITER decrement/reload, 180,000-byte wrapping, the twenty-frame margin and the 149-frame consumer cap.
+
+| Original sized function | Section-eleven offset / bytes | SHA-256 |
+| --- | --- | --- |
+| `AC_Filter_and_Correct_ADC` | `0x219404` / 388 | `4ecb3669e5d5b4d7bb716fab68a7db3dd106393718535e0fff1f26716c65c243` |
+| `AC_Filter_calc` | `0x216774` / 2,556 | `5dc4f12cd6773602c8b39220f3941bb63d9e7c6afff1ae71b58a065776176267` |
+| `Get_GolbalInformation_for_Filtering` | `0x219d54` / 168 | `1e8b1c7a6904e4fe654d7a48a5adcfe9fbd49aa5da9d8f529d4320947730e1bb` |
+| `DMA5125_LastMajorLoop` | `0x273e40` / 44 | `70b05a5587f9ebe4b8896243d1db960bbb7e7ae9fa76c481d27f4b4cdf5c7f51` |
+| `PgxSpiFillCfgDscr` | `0x29a810` / 116 | `eb3fd045d42d78a99d58b0d2c5d6b0f7e45027556911d7c6430d87fc5643e2c3` |
+| `PSC_Open_NoFifoSizeAddr` | `0x29aaa0` / 248 | `34ad5fad2969e12fb958d7e33fa8ddf71442568e443e6ca9884d9b0b2cd08825` |
+| `PgxSpiGetData` | `0x29adbc` / 272 | `2f4856e30c7574828c026b1a7a25d98818a552c1baffc57460cc0bb0367065db` |
+| `nv_param_update_outputs` | `0x218bf0` / 876 | `536b0387de31f4a937d05881c4ebbf922622a44381cd5cc240ad9ebd32afacb3` |
+
+The current native PSC primitive already preserves big-endian FIFO bytes and mode-two sixteen-bit exchange packing. The guarded machine uses a provisional idle-high/idle-low external response and an assumed queued SPI timing; those are research placeholders. Its DMA request dispatcher recognizes PSC RX/TX requests and software START, while channel 34's GPIO29 request source remains disconnected. RM table 9-3 identifies GPIO29's DMA request number; it does not establish this board's source edge. GPT5 has a captured output-compare configuration, but its board connection to GPIO29, physical oscillator/sample frequency and active counter transition remain unresolved. The source facts do not justify linking those signals or scheduling conversions from a guessed rate.
+
+The smallest justified next hardware-model step is a transport fixture that accepts explicitly supplied raw sixteen-bit response words at PSC2/PSC3, reaches the original eighteen-byte RX alarm, transfers a complete frame through the configured DMA descriptor and lets the unmodified firmware poll CITER and process its original lane/filter path. The fixture can verify distinct synthetic lane values, complete-frame visibility, twenty-frame lag, ring wrap and the 149-frame cap without inventing a voltage. Actual continuous acquisition still requires the proven external GPIO29 edge source, converter command/response timing and physical scale/mapping. Application measurement globals must not be written to bypass this path.

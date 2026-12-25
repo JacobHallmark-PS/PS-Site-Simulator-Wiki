@@ -1,0 +1,1191 @@
+[
+  {
+    "product": "EasyBuilder Pro",
+    "path": "C:\\EBpro",
+    "files": [
+      {
+        "name": "Administrator Tools.exe",
+        "bytes": 804288
+      },
+      {
+        "name": "AdministratorTools.chm",
+        "bytes": 453086
+      },
+      {
+        "name": "AGLink40.dll",
+        "bytes": 4166424
+      },
+      {
+        "name": "AGLink40_x64.dll",
+        "bytes": 5291800
+      },
+      {
+        "name": "avcodec-52.dll",
+        "bytes": 5744841
+      },
+      {
+        "name": "avcodec-53.dll",
+        "bytes": 7049742
+      },
+      {
+        "name": "avformat-52.dll",
+        "bytes": 1631651
+      },
+      {
+        "name": "avformat-53.dll",
+        "bytes": 1344014
+      },
+      {
+        "name": "avutil-50.dll",
+        "bytes": 517232
+      },
+      {
+        "name": "avutil-51.dll",
+        "bytes": 195086
+      },
+      {
+        "name": "BCGCBPRO101u90.dll",
+        "bytes": 5418496
+      },
+      {
+        "name": "BCGCBPRO2520u110.dll",
+        "bytes": 9423872
+      },
+      {
+        "name": "BCGCBPRO2520u140.dll",
+        "bytes": 9354752
+      },
+      {
+        "name": "BCGPStyle2007Luna2520.dll",
+        "bytes": 417792
+      },
+      {
+        "name": "cMTDiagnoser.exe",
+        "bytes": 27762112
+      },
+      {
+        "name": "cMTViewer.exe",
+        "bytes": 63292864
+      },
+      {
+        "name": "com_c30.exe",
+        "bytes": 7451584
+      },
+      {
+        "name": "com_e30.exe",
+        "bytes": 1283520
+      },
+      {
+        "name": "Config.xml",
+        "bytes": 17154
+      },
+      {
+        "name": "convert2csv.def",
+        "bytes": 78
+      },
+      {
+        "name": "curllib.dll",
+        "bytes": 194048
+      },
+      {
+        "name": "d3dcompiler_46.dll",
+        "bytes": 3231688
+      },
+      {
+        "name": "DatabaseEditor.chm",
+        "bytes": 95540
+      },
+      {
+        "name": "DatabaseEditor.exe",
+        "bytes": 723904
+      },
+      {
+        "name": "default.html",
+        "bytes": 35253
+      },
+      {
+        "name": "devcon_x64.exe",
+        "bytes": 81920
+      },
+      {
+        "name": "devicetype.def",
+        "bytes": 126917
+      },
+      {
+        "name": "DisplaySetting.exe",
+        "bytes": 413120
+      },
+      {
+        "name": "DisplaySettingDetector.exe",
+        "bytes": 31680
+      },
+      {
+        "name": "dserver.exe",
+        "bytes": 12105152
+      },
+      {
+        "name": "EasyAccess.exe",
+        "bytes": 448448
+      },
+      {
+        "name": "EasyAddressViewer.exe",
+        "bytes": 258496
+      },
+      {
+        "name": "EasyBuilder Pro.chm",
+        "bytes": 23957249
+      },
+      {
+        "name": "EasyBuilder Pro.exe",
+        "bytes": 65842112
+      },
+      {
+        "name": "EasyConverter.chm",
+        "bytes": 1175607
+      },
+      {
+        "name": "EasyConverter.exe",
+        "bytes": 3633600
+      },
+      {
+        "name": "EasyDiagnoser.chm",
+        "bytes": 487821
+      },
+      {
+        "name": "EasyDiagnoser.exe",
+        "bytes": 503232
+      },
+      {
+        "name": "EasyDownload.chm",
+        "bytes": 180603
+      },
+      {
+        "name": "EasyDownload.exe",
+        "bytes": 7377344
+      },
+      {
+        "name": "EasyPrinter.chm",
+        "bytes": 199293
+      },
+      {
+        "name": "EasyPrinter.exe",
+        "bytes": 695744
+      },
+      {
+        "name": "EasySimulator.chm",
+        "bytes": 100496
+      },
+      {
+        "name": "EasySimulator.exe",
+        "bytes": 41920
+      },
+      {
+        "name": "EasySystemSetting.chm",
+        "bytes": 851259
+      },
+      {
+        "name": "EasySystemSetting.exe",
+        "bytes": 552896
+      },
+      {
+        "name": "EasyUILib101u71.dll",
+        "bytes": 4120576
+      },
+      {
+        "name": "EasyWatch.chm",
+        "bytes": 173655
+      },
+      {
+        "name": "EasyWatch.exe",
+        "bytes": 1012672
+      },
+      {
+        "name": "EasyWidgetu110.dll",
+        "bytes": 115712
+      },
+      {
+        "name": "EasyWidgetu90.dll",
+        "bytes": 167424
+      },
+      {
+        "name": "ebpro-downloader-setup-launcher.exe",
+        "bytes": 1643456
+      },
+      {
+        "name": "ebpro-downloader.exe",
+        "bytes": 124352
+      },
+      {
+        "name": "edition",
+        "bytes": 65
+      },
+      {
+        "name": "EventLogExample.xls",
+        "bytes": 22528
+      },
+      {
+        "name": "event_log_header.xls",
+        "bytes": 9728
+      },
+      {
+        "name": "FontNameTable.xls",
+        "bytes": 42496
+      },
+      {
+        "name": "FunctionBlock.txt",
+        "bytes": 442
+      },
+      {
+        "name": "g01_ui",
+        "bytes": 190611
+      },
+      {
+        "name": "gui_e30.exe",
+        "bytes": 5533120
+      },
+      {
+        "name": "hmi-info.xml",
+        "bytes": 25466
+      },
+      {
+        "name": "HmiSearchWidget.dll",
+        "bytes": 4894208
+      },
+      {
+        "name": "Languages.def",
+        "bytes": 3837
+      },
+      {
+        "name": "libcrypto-3-x64.dll",
+        "bytes": 6311728
+      },
+      {
+        "name": "libcrypto-3.dll",
+        "bytes": 3945256
+      },
+      {
+        "name": "libcurl.dll",
+        "bytes": 1333760
+      },
+      {
+        "name": "libeay32.dll",
+        "bytes": 1177088
+      },
+      {
+        "name": "libeay32MD.dll",
+        "bytes": 1338368
+      },
+      {
+        "name": "libEGL.dll",
+        "bytes": 10752
+      },
+      {
+        "name": "libGLESv2.dll",
+        "bytes": 1626624
+      },
+      {
+        "name": "libmariadb.dll",
+        "bytes": 350208
+      },
+      {
+        "name": "libsasl.dll",
+        "bytes": 190464
+      },
+      {
+        "name": "libssl-3-x64.dll",
+        "bytes": 1176360
+      },
+      {
+        "name": "libssl-3.dll",
+        "bytes": 951072
+      },
+      {
+        "name": "libusb-1.0.dll",
+        "bytes": 130048
+      },
+      {
+        "name": "libxl.dll",
+        "bytes": 3654656
+      },
+      {
+        "name": "libxml2.dll",
+        "bytes": 1034752
+      },
+      {
+        "name": "license-agreement.txt",
+        "bytes": 12053
+      },
+      {
+        "name": "MacroHelp.chm",
+        "bytes": 260342
+      },
+      {
+        "name": "MFC71.dll",
+        "bytes": 1060864
+      },
+      {
+        "name": "MFC71u.dll",
+        "bytes": 1047552
+      },
+      {
+        "name": "mosquitto.dll",
+        "bytes": 39936
+      },
+      {
+        "name": "mosquittopp.dll",
+        "bytes": 13824
+      },
+      {
+        "name": "msvcp71.dll",
+        "bytes": 499712
+      },
+      {
+        "name": "msvcr100.dll",
+        "bytes": 773968
+      },
+      {
+        "name": "msvcr71.dll",
+        "bytes": 348160
+      },
+      {
+        "name": "MSVCRTD.DLL",
+        "bytes": 385100
+      },
+      {
+        "name": "opcua.exe",
+        "bytes": 13834688
+      },
+      {
+        "name": "opcua_client.dll",
+        "bytes": 2827776
+      },
+      {
+        "name": "opengl32sw.dll",
+        "bytes": 15220736
+      },
+      {
+        "name": "openldap.dll",
+        "bytes": 110592
+      },
+      {
+        "name": "PLC.pdf",
+        "bytes": 530598
+      },
+      {
+        "name": "printers.xml",
+        "bytes": 86883
+      },
+      {
+        "name": "project_resolution.xml",
+        "bytes": 2397
+      },
+      {
+        "name": "pscp.exe",
+        "bytes": 555064
+      },
+      {
+        "name": "pthreadVC2.dll",
+        "bytes": 55808
+      },
+      {
+        "name": "qt.conf",
+        "bytes": 33
+      },
+      {
+        "name": "Qt5Core.dll",
+        "bytes": 4628480
+      },
+      {
+        "name": "Qt5Gui.dll",
+        "bytes": 5014016
+      },
+      {
+        "name": "Qt5Multimedia.dll",
+        "bytes": 583680
+      },
+      {
+        "name": "Qt5MultimediaQuick_p.dll",
+        "bytes": 88576
+      },
+      {
+        "name": "Qt5Network.dll",
+        "bytes": 851968
+      },
+      {
+        "name": "Qt5OpenGL.dll",
+        "bytes": 275456
+      },
+      {
+        "name": "Qt5PrintSupport.dll",
+        "bytes": 266752
+      },
+      {
+        "name": "Qt5Qml.dll",
+        "bytes": 2504704
+      },
+      {
+        "name": "Qt5Quick.dll",
+        "bytes": 2568704
+      },
+      {
+        "name": "Qt5QuickWidgets.dll",
+        "bytes": 55808
+      },
+      {
+        "name": "Qt5Svg.dll",
+        "bytes": 255488
+      },
+      {
+        "name": "Qt5Widgets.dll",
+        "bytes": 4432384
+      },
+      {
+        "name": "Qt5WinExtras.dll",
+        "bytes": 236032
+      },
+      {
+        "name": "Qt5Xml.dll",
+        "bytes": 152576
+      },
+      {
+        "name": "QtMEL.dll",
+        "bytes": 43008
+      },
+      {
+        "name": "qtnribbon4.dll",
+        "bytes": 3589120
+      },
+      {
+        "name": "qtwinmigrate.dll",
+        "bytes": 35840
+      },
+      {
+        "name": "RecipeEditor.chm",
+        "bytes": 255533
+      },
+      {
+        "name": "RecipeEditor.exe",
+        "bytes": 540608
+      },
+      {
+        "name": "reduce",
+        "bytes": 10712997
+      },
+      {
+        "name": "SDL.dll",
+        "bytes": 258048
+      },
+      {
+        "name": "sqlite3.dll",
+        "bytes": 570947
+      },
+      {
+        "name": "ssleay32.dll",
+        "bytes": 270336
+      },
+      {
+        "name": "ssleay32MD.dll",
+        "bytes": 278528
+      },
+      {
+        "name": "StackWalker.dll",
+        "bytes": 22016
+      },
+      {
+        "name": "string_convert_01.dll",
+        "bytes": 207731
+      },
+      {
+        "name": "swscale-0.dll",
+        "bytes": 496208
+      },
+      {
+        "name": "swscale-2.dll",
+        "bytes": 216590
+      },
+      {
+        "name": "system_picture",
+        "bytes": 71545856
+      },
+      {
+        "name": "system_tag.xml",
+        "bytes": 142156
+      },
+      {
+        "name": "third-party-license.html",
+        "bytes": 117514
+      },
+      {
+        "name": "transtable.def",
+        "bytes": 2693
+      },
+      {
+        "name": "unins000.dat",
+        "bytes": 570155
+      },
+      {
+        "name": "unins000.exe",
+        "bytes": 1194185
+      },
+      {
+        "name": "UtilityManager.dll",
+        "bytes": 9136640
+      },
+      {
+        "name": "UtilityManagerEx.exe",
+        "bytes": 6059456
+      },
+      {
+        "name": "vc2008 redist_x86 sp1.exe",
+        "bytes": 4216840
+      },
+      {
+        "name": "vc2012_redist_x86.exe",
+        "bytes": 6554576
+      },
+      {
+        "name": "vc2015_redist_x86.exe",
+        "bytes": 14413048
+      },
+      {
+        "name": "Version.xml",
+        "bytes": 178
+      },
+      {
+        "name": "winusb.dll",
+        "bytes": 16384
+      },
+      {
+        "name": "xob_pos.def",
+        "bytes": 237
+      },
+      {
+        "name": "zlib1.dll",
+        "bytes": 83968
+      }
+    ],
+    "runtime_copied": false
+  },
+  {
+    "product": "Woodward ToolKit",
+    "path": "C:\\Program Files (x86)\\Woodward\\ToolKit",
+    "files": [
+      {
+        "name": "7z.dll",
+        "bytes": 1141248
+      },
+      {
+        "name": "ActiproSoftware.Grids.Wpf.dll",
+        "bytes": 453840
+      },
+      {
+        "name": "ActiproSoftware.Shared.Wpf.dll",
+        "bytes": 2348752
+      },
+      {
+        "name": "ApplicationInsights.config",
+        "bytes": 1241
+      },
+      {
+        "name": "Automation.dll",
+        "bytes": 185432
+      },
+      {
+        "name": "Can.dll",
+        "bytes": 76376
+      },
+      {
+        "name": "CanOpen.dll",
+        "bytes": 49752
+      },
+      {
+        "name": "CsvHelper.dll",
+        "bytes": 208384
+      },
+      {
+        "name": "DataAccess.dll",
+        "bytes": 231512
+      },
+      {
+        "name": "DataExporter.dll",
+        "bytes": 50776
+      },
+      {
+        "name": "DataSerialization.dll",
+        "bytes": 22104
+      },
+      {
+        "name": "Encryption.dll",
+        "bytes": 177176
+      },
+      {
+        "name": "Firmware.dll",
+        "bytes": 31832
+      },
+      {
+        "name": "Flee.dll",
+        "bytes": 218624
+      },
+      {
+        "name": "GAPAPI.dll",
+        "bytes": 25600
+      },
+      {
+        "name": "GongSolutions.WPF.DragDrop.dll",
+        "bytes": 208760
+      },
+      {
+        "name": "HtmlGenerator.dll",
+        "bytes": 70656
+      },
+      {
+        "name": "Ionic.Utils.Zip.dll",
+        "bytes": 229376
+      },
+      {
+        "name": "Ixxat.Vci4.Contract.dll",
+        "bytes": 37376
+      },
+      {
+        "name": "Ixxat.Vci4.dll",
+        "bytes": 8192
+      },
+      {
+        "name": "Kvaser.CanLib.dll",
+        "bytes": 50688
+      },
+      {
+        "name": "LegacyUIDeserialization.dll",
+        "bytes": 34904
+      },
+      {
+        "name": "LicenseAuthorization.dll",
+        "bytes": 136216
+      },
+      {
+        "name": "LocalizationAddIn.dll",
+        "bytes": 14424
+      },
+      {
+        "name": "Localize.dll",
+        "bytes": 34392
+      },
+      {
+        "name": "Microsoft.AI.ServerTelemetryChannel.dll",
+        "bytes": 121888
+      },
+      {
+        "name": "Microsoft.ApplicationInsights.dll",
+        "bytes": 386592
+      },
+      {
+        "name": "Microsoft.Bcl.AsyncInterfaces.dll",
+        "bytes": 20856
+      },
+      {
+        "name": "Microsoft.Xaml.Behaviors.dll",
+        "bytes": 146464
+      },
+      {
+        "name": "Newtonsoft.Json.dll",
+        "bytes": 705296
+      },
+      {
+        "name": "Newtonsoft.Json.Schema.dll",
+        "bytes": 292864
+      },
+      {
+        "name": "ObjectFile.dll",
+        "bytes": 84056
+      },
+      {
+        "name": "Patagames.Pdf.dll",
+        "bytes": 818176
+      },
+      {
+        "name": "Patagames.Pdf.Wpf.dll",
+        "bytes": 236032
+      },
+      {
+        "name": "pdfium.dll",
+        "bytes": 10494976
+      },
+      {
+        "name": "PkiCache.Core.dll",
+        "bytes": 13824
+      },
+      {
+        "name": "Renci.SshNet.dll",
+        "bytes": 848896
+      },
+      {
+        "name": "SciChart.Charting.dll",
+        "bytes": 3033840
+      },
+      {
+        "name": "SciChart.Charting3D.dll",
+        "bytes": 10332912
+      },
+      {
+        "name": "SciChart.Core.dll",
+        "bytes": 2313456
+      },
+      {
+        "name": "SciChart.Data.dll",
+        "bytes": 19119344
+      },
+      {
+        "name": "SciChart.Drawing.dll",
+        "bytes": 959728
+      },
+      {
+        "name": "SciChart.Wpf.UI.Transitionz.dll",
+        "bytes": 36864
+      },
+      {
+        "name": "Serilog.dll",
+        "bytes": 165376
+      },
+      {
+        "name": "Serilog.Sinks.File.dll",
+        "bytes": 38912
+      },
+      {
+        "name": "Servlink.dll",
+        "bytes": 145496
+      },
+      {
+        "name": "ServlinkSerial.dll",
+        "bytes": 134656
+      },
+      {
+        "name": "ServlinkSerialEncoding.dll",
+        "bytes": 10752
+      },
+      {
+        "name": "SettingsConversion.dll",
+        "bytes": 18008
+      },
+      {
+        "name": "SevenZipSharp.dll",
+        "bytes": 150528
+      },
+      {
+        "name": "SharpVectors.Converters.Wpf.dll",
+        "bytes": 147456
+      },
+      {
+        "name": "SharpVectors.Core.dll",
+        "bytes": 187392
+      },
+      {
+        "name": "SharpVectors.Css.dll",
+        "bytes": 93696
+      },
+      {
+        "name": "SharpVectors.Dom.dll",
+        "bytes": 34304
+      },
+      {
+        "name": "SharpVectors.Model.dll",
+        "bytes": 1072640
+      },
+      {
+        "name": "SharpVectors.Rendering.Wpf.dll",
+        "bytes": 231424
+      },
+      {
+        "name": "SharpVectors.Runtime.Wpf.dll",
+        "bytes": 73216
+      },
+      {
+        "name": "SidBuilder.dll",
+        "bytes": 545880
+      },
+      {
+        "name": "System.ComponentModel.Annotations.dll",
+        "bytes": 43152
+      },
+      {
+        "name": "System.Diagnostics.DiagnosticSource.dll",
+        "bytes": 189104
+      },
+      {
+        "name": "System.Drawing.Common.dll",
+        "bytes": 49936
+      },
+      {
+        "name": "System.IO.Ports.dll",
+        "bytes": 34464
+      },
+      {
+        "name": "System.Threading.Channels.dll",
+        "bytes": 74000
+      },
+      {
+        "name": "Tcp.dll",
+        "bytes": 25176
+      },
+      {
+        "name": "ToolKit.chm",
+        "bytes": 329659
+      },
+      {
+        "name": "ToolKit.dll",
+        "bytes": 1443928
+      },
+      {
+        "name": "ToolKitWin.exe",
+        "bytes": 5578840
+      },
+      {
+        "name": "ToolKitWin.exe.config",
+        "bytes": 3994
+      },
+      {
+        "name": "Update.dll",
+        "bytes": 56920
+      },
+      {
+        "name": "VirtualizingWrapPanel.dll",
+        "bytes": 58368
+      },
+      {
+        "name": "VxService.dll",
+        "bytes": 66648
+      },
+      {
+        "name": "Woodward.ServiceToolApi.dll",
+        "bytes": 44632
+      },
+      {
+        "name": "Woodward.Settings.dll",
+        "bytes": 190552
+      },
+      {
+        "name": "Woodward.Sid.dll",
+        "bytes": 223320
+      },
+      {
+        "name": "Woodward.Utility.dll",
+        "bytes": 27672
+      },
+      {
+        "name": "Xcp.dll",
+        "bytes": 111192
+      }
+    ],
+    "runtime_copied": false
+  },
+  {
+    "product": "IPScom S-7600",
+    "path": "C:\\Program Files (x86)\\BECOWare\\IPScom S-7600",
+    "files": [
+      {
+        "name": "AuthorizationUtility.dll",
+        "bytes": 43184
+      },
+      {
+        "name": "BasicControls.dll",
+        "bytes": 687280
+      },
+      {
+        "name": "BeckwithCertificate.cer",
+        "bytes": 2090
+      },
+      {
+        "name": "BeckwithCertificate3.cer",
+        "bytes": 2055
+      },
+      {
+        "name": "BeckwithCertificate4.cer",
+        "bytes": 2008
+      },
+      {
+        "name": "BECO SCL CONFIGURATOR INSTRUCTION BOOK.pdf",
+        "bytes": 1024629
+      },
+      {
+        "name": "beco.ico",
+        "bytes": 28405
+      },
+      {
+        "name": "BecoPlot.exe",
+        "bytes": 572592
+      },
+      {
+        "name": "BECOPLOT.INI",
+        "bytes": 9224
+      },
+      {
+        "name": "BECOSCL.dll",
+        "bytes": 1697968
+      },
+      {
+        "name": "BECOSCLCONFIGURATOR.exe",
+        "bytes": 678064
+      },
+      {
+        "name": "BECOSCLUI.dll",
+        "bytes": 256176
+      },
+      {
+        "name": "BECOSCLUIED2.dll",
+        "bytes": 242864
+      },
+      {
+        "name": "BECOSCLUIED2A1.dll",
+        "bytes": 244912
+      },
+      {
+        "name": "BECOSCLUIEDMIX.dll",
+        "bytes": 249520
+      },
+      {
+        "name": "Common.dll",
+        "bytes": 99504
+      },
+      {
+        "name": "CommunicationDll.dll",
+        "bytes": 277168
+      },
+      {
+        "name": "Compress.dll",
+        "bytes": 124592
+      },
+      {
+        "name": "ConvertUtility.exe",
+        "bytes": 254128
+      },
+      {
+        "name": "Devices.cfg",
+        "bytes": 1488
+      },
+      {
+        "name": "DNP3DeviceProfileMar2009.xsd",
+        "bytes": 301354
+      },
+      {
+        "name": "DNP3DeviceProfileMar2009.xslt",
+        "bytes": 581103
+      },
+      {
+        "name": "DNP3DeviceProfileMar2009.xsx",
+        "bytes": 325709
+      },
+      {
+        "name": "dnp_logo.jpg",
+        "bytes": 11459
+      },
+      {
+        "name": "dnp_P_033168.xml",
+        "bytes": 488324
+      },
+      {
+        "name": "EquationMaker.exe",
+        "bytes": 106672
+      },
+      {
+        "name": "Gates.dll",
+        "bytes": 47280
+      },
+      {
+        "name": "GatesWpf.exe",
+        "bytes": 417968
+      },
+      {
+        "name": "IPScom S-7600.exe",
+        "bytes": 5153968
+      },
+      {
+        "name": "IPSLogicCmn.dll",
+        "bytes": 18608
+      },
+      {
+        "name": "LogicDll.dll",
+        "bytes": 9625776
+      },
+      {
+        "name": "M-7651A Horizontal Insert Template Rev 02.pdf",
+        "bytes": 12293789
+      },
+      {
+        "name": "M-7651A Horizontal Insert Template Rev 03.pdf",
+        "bytes": 979162
+      },
+      {
+        "name": "M-7651A Insert Template Rev 00(I) 06-14 SECURED.pdf",
+        "bytes": 415151
+      },
+      {
+        "name": "M-7651A Insert Template Rev 00(J) 03-15 SECURED.pdf",
+        "bytes": 513103
+      },
+      {
+        "name": "M-7651A Insert Template Rev 01 (12-16) SECURED.pdf",
+        "bytes": 506505
+      },
+      {
+        "name": "M-7651A Vertical Insert Template Rev 02.pdf",
+        "bytes": 4134408
+      },
+      {
+        "name": "M-7651A Vertical Insert Template Rev 03.pdf",
+        "bytes": 656039
+      },
+      {
+        "name": "M-7651A-IB-Rev-12MC3_(06-26).pdf",
+        "bytes": 10180822
+      },
+      {
+        "name": "M-7679 Horizontal Insert Template Rev 02.pdf",
+        "bytes": 12292444
+      },
+      {
+        "name": "M-7679 Horizontal Insert Template Rev 03.pdf",
+        "bytes": 982167
+      },
+      {
+        "name": "M-7679 Horizontal Insert Template Rev 04.pdf",
+        "bytes": 1055211
+      },
+      {
+        "name": "M-7679 Insert Template Rev 00(B) (12-13).pdf",
+        "bytes": 417339
+      },
+      {
+        "name": "M-7679 Insert Template Rev 00(C) (01-15).pdf",
+        "bytes": 514103
+      },
+      {
+        "name": "M-7679 Insert Template Rev 00(D) (01-16).pdf",
+        "bytes": 606714
+      },
+      {
+        "name": "M-7679 Insert Template Rev 01(A) (03-17).pdf",
+        "bytes": 507660
+      },
+      {
+        "name": "M-7679 Insert Templet Rev 00(A) (04-13).pdf",
+        "bytes": 267332
+      },
+      {
+        "name": "M-7679 Option P Horizontal Insert Template Rev 00.pdf",
+        "bytes": 12296878
+      },
+      {
+        "name": "M-7679 Option P Horizontal Insert Template Rev 01.pdf",
+        "bytes": 984953
+      },
+      {
+        "name": "M-7679 Option P Vertical Insert Template Rev 00.pdf",
+        "bytes": 4135401
+      },
+      {
+        "name": "M-7679 Option P Vertical Insert Template Rev 01.pdf",
+        "bytes": 656938
+      },
+      {
+        "name": "M-7679 Option S Horizontal Insert Template Rev 00.pdf",
+        "bytes": 12293972
+      },
+      {
+        "name": "M-7679 Option S Horizontal Insert Template Rev 01.pdf",
+        "bytes": 982773
+      },
+      {
+        "name": "M-7679 Option S Vertical Insert Template Rev 00.pdf",
+        "bytes": 4133666
+      },
+      {
+        "name": "M-7679 Option S Vertical Insert Template Rev 01.pdf",
+        "bytes": 655649
+      },
+      {
+        "name": "M-7679 Vertical Insert Template Rev 02.pdf",
+        "bytes": 4131672
+      },
+      {
+        "name": "M-7679 Vertical Insert Template Rev 03.pdf",
+        "bytes": 655261
+      },
+      {
+        "name": "M-7679 Vertical Insert Template Rev 04.pdf",
+        "bytes": 710291
+      },
+      {
+        "name": "M-7679-IB-Rev-26_(06-26).pdf",
+        "bytes": 15802625
+      },
+      {
+        "name": "Microsoft.VisualBasic.PowerPacks.Vs.dll",
+        "bytes": 263856
+      },
+      {
+        "name": "M_7679_R_PAC_Switch_Sectionalizer_R1.pdf",
+        "bytes": 600700
+      },
+      {
+        "name": "prebuild.bat",
+        "bytes": 7006
+      },
+      {
+        "name": "RegistryCleanupActions.dll",
+        "bytes": 24752
+      },
+      {
+        "name": "RegistryCleanupActions.InstallState",
+        "bytes": 2597
+      },
+      {
+        "name": "S7679_Module.dll",
+        "bytes": 289280176
+      },
+      {
+        "name": "Security.dll",
+        "bytes": 90800
+      },
+      {
+        "name": "Software Agreement.rtf",
+        "bytes": 56631
+      },
+      {
+        "name": "statusbits033600.txt",
+        "bytes": 58055
+      },
+      {
+        "name": "statusbits033600_P.txt",
+        "bytes": 41428
+      },
+      {
+        "name": "statusbitsdefault.txt",
+        "bytes": 60126
+      },
+      {
+        "name": "statusbitsdefault_P.txt",
+        "bytes": 37981
+      },
+      {
+        "name": "statusbits_S.txt",
+        "bytes": 277
+      },
+      {
+        "name": "System.IO.Compression.dll",
+        "bytes": 67656
+      },
+      {
+        "name": "System.IO.Compression.FileSystem.dll",
+        "bytes": 27552
+      },
+      {
+        "name": "System.Net.Http.dll",
+        "bytes": 86576
+      },
+      {
+        "name": "UserData.xslt",
+        "bytes": 10031
+      }
+    ],
+    "runtime_copied": false
+  }
+]

@@ -1,0 +1,11 @@
+# Named QMP stopped-cleanup hypothesis
+
+Root's four stopped QMP observations on the cleanup-write-on runtime reached normal exit, actual quit acknowledgement, complete JSON and joined readers, but all retained literal WinError10054 on QMP. Panel EOF was clean in all four. The QMP failures remain failures; a clean panel socket or complete quit reply cannot substitute for control-channel EOF.
+
+The bounded original teardown proof shows monitor finalization calls character frontend deinitialization with `del=false`. The backend remains owned until character cleanup. Monitor cleanup first shuts down its dispatcher, stops the I/O thread, flushes and unparents monitors, and destroys the thread. A nonblocking flush does not prove all bytes reached the peer. QMP `quit` requests shutdown rather than closing its socket directly.
+
+`prepare-xt-panel-cleanup-write-named-source.py` emits the distinct `qemu-11.1.1-panel-cleanup-write-named-probe` from the full frozen cleanup-write parent. It changes only the stopped callback in char.c: exact selected labels become `xtpanel` or `xtqmp`, and the three diagnostics print the actual selected label. The same optional callback, lock release, raw return/Error handling and original disconnect remain. The entire original `qemu_chr_cleanup` body, exact environment selection and root unparent order remain unchanged. Removing the binding restores complete parent char.c; complete socket/header files stay byte-identical. Default emission performs no full copy, compile or native operation.
+
+The planned QMP endpoint is explicitly owned with `-chardev socket,id=xtqmp,host=127.0.0.1,port=<reserved>,server=on,wait=off` and `-mon chardev=xtqmp,mode=control`. Root must observe that endpoint's actual selected label, raw shutdown result, normal exit, complete JSON, true empty peer receive and joined unforced reader. Other or implicit monitor labels are unselected. The candidate does not act during running firmware, alter clocks/settings/models, normalize reset errors, or grant plant authority.
+
+This is a separate hypothesis for control-channel ownership and future fleet shutdown. It is outside the current startup-output/full-firmware gate and does not change that frozen wrapper. Native acceptance and a named-endpoint probe remain root-owned future work.

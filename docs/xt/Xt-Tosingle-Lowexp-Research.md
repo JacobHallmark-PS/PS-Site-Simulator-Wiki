@@ -1,0 +1,67 @@
+# Original single-format low-exponent branch experiment
+
+This is a private default-off QEMU candidate. Its correctness gates pass on the retained P2 bench inputs; its CPU benefit and fleet capacity remain unmeasured. The original firmware, kernel, instruction clock, exceptions and electrical model are unchanged. It does not complete the unresolved site sensing or plant interfaces.
+
+The original `helper_tosingle` returns only the source sign bit when the binary64 exponent is below 874. In the retained Windows compiler output, the original low path computes a denormal candidate before selecting whether to use it. The candidate adds a pure sign-only early return for that exact exponent range and calls the original helper for every other operand. Only the actual `gen_qemu_st32fs` conversion selection changes. Its helper retains `TCG_CALL_NO_RWG_SE`; the helper reads no CPU environment, clock or runtime setting. Immutable startup selection is scoped to the XT machine's sole CPU. The original conversion helper and all load routes remain byte-identical in source.
+
+The late format observer saw 6,901,695 such operands among 10,768,913 calls. These are operand counts, not an exclusive CPU profile. Its inclusive wall-clock timing has insufficient resolution to establish CPU share or the candidate's savings. The measured argument for this experiment is the removable compiler work on a frequently observed operand class.
+
+## Retained correctness evidence
+
+The source-extracted controlled fixture at `artifacts/xt-research/qemu/profiles/tosingle-lowexp-controlled-native-first/result.json` passed 700,416 arithmetic cases, 11 immutable-selection cases and 2,304 store-route cases. It covers every exponent and sign, fraction boundaries and deterministic full-width random operands. Its full reference/candidate result bytes match. The route checks use emitted-operation adapters and do not establish native guest fault or CPU/BQL ownership.
+
+The actual none build at `profiles/tosingle-lowexp-assembly-native-first/result.json` has executable SHA256 `e79a0a0e6b36646b4daa3bcb67acecd005385ea6276578f07bc222019e55986a`. Root reviewed bounded actual code ranges: the candidate compares the extracted exponent to 873 before its sign-only return; the high path tail-jumps to the original helper with its input unchanged. The candidate range is 37 bytes and the original helper range is 100 bytes. Neither inspected helper emits register clearing. The evaluation wrapper rereads both code ranges from the PE executable and compares their bytes with the retained evidence. A different PGO executable needs a new actual assembly review; LTO may change layout or inline delegation, so symbol size alone cannot pass it.
+
+The full original state gate at `profiles/tosingle-lowexp-native-first/result.json` passed reference/off/on/on/off/reference. Each process joined unforced with original 60,000 ms diagnostic exit3. All five full original terminal record groups, parsed fields, raw record bytes and complete final private NAND match. Only the active cases requested `XT_TOSINGLE_LOWEXP=1`. Full original capture, metadata, seed, source and package identities remained unchanged. There is no PC/time normalization.
+
+## Controlled next steps
+
+`scripts/emulator/xt/evaluate-xt-tosingle-lowexp.py` prepares a checked evaluation plan by default. `--self-test` exercises pure validators. Neither action launches a guest or compiler. Root owns native tests, builds, timing windows and all decisions to accept a speed result.
+
+Before speed measurements, the wrapper requires the complete six-state gate and actual assembly evidence to bind the selected source and executable. The native mapping/interrupt plan retains the original interface suite, split-TLB/BAT privilege/access-order matrix, instruction eviction, both remap-write routes, and original pending/nonpending decrementer ROMs under both off/on selections. These are a plan, not newly passed tests. The existing decrementer driver also sets the absent clock-ratio feature; that does not activate any alternate timer arithmetic in this candidate.
+
+Initial untrained capacity observations use six ordered cases per count: reference/off/on/on/off/reference. They use original fixed shift1 and sleepoff with realtime strict pacing, the same captured ROM/NAND and a fresh copy of the immutable seed for each device. Original Toolkit reads run at 5 Hz, Ethernet remains restricted, and the existing static contact fixture runs. The wrapper records actual arguments and XT environment for every unit, raw stderr, final private NAND identity, exact shutdown and CPU topology. Ordinary QMP quit must join every owned process with exit0, without a forced fallback. The 60-second state gate's exit3 is a separate requirement and remains unchanged.
+
+Measurements retain process CPU seconds, available TCG/helper thread CPU seconds, every guest progress sample, 5-second minimum progress and raw heartbeat phase/lag fields. They reject sampled capacity, unavailable original phase continuity, deficit rebases/discards, measured Toolkit errors and incomplete shutdowns. A valid observation does not automatically accept speed. Acceptance needs repeatable CPU reduction, matching workload and no worse per-device progress/lag across quiet repeats. Heartbeat and 5-second aggregates cannot prove 100% speed at every instant.
+
+Windows CPU-set discovery chooses distinct available physical performance cores; a count beyond that set fails before launch. The optional efficiency helper placement requires an actually discovered lower efficiency class outside those controller cores. No core types are inferred from an Intel model or logical numbering. This remains a bench workload and cannot establish full-function fleet capacity.
+
+## Fresh compiler training
+
+The source-specific directory is `artifacts/xt-research/qemu/pgo-tosingle-lowexp-v1`. The none build already creates that directory; it was empty when the plan was prepared. The wrapper requires the entire inventory to be empty before the first training launch. It never deletes an existing profile or reuses the retained occupancy/clock profiles. An occupied directory requires a separately preserved new source/build lineage.
+
+Root first builds the feature's `generate` phase. The wrapper binds the actual FPU helper, translator and machine compiler commands to this source tree, profile directory and prefix mapping. Explicit `--run-training` then runs four fresh one-device off/on/on/off trials. Generate instrumentation is only a training tool. It is never a correctness or performance candidate. Every training shutdown must join with exit0 and retain raw profile-error evidence. Newly emitted helper, translator and machine profile files are mandatory; all profile paths and file hashes are retained.
+
+Root then builds the same feature's `use` phase, preserving the new training report and complete profile inventory. Actual build logs must be reviewed for missing or mismatched profile diagnostics. A new assembly review and full six-state raw/NAND gate are required for the use executable before `--run-capacity --phase use`. The wrapper binds the training report/source and requires the profile inventory and actual use compiler inputs to remain identical before and after capacity. Capacity observations run the same six ordered controls. Instrumented training durations and operand percentages do not support a speed claim.
+
+Example root-owned launches after the corresponding build/reviews, with a fresh output path each time:
+
+```powershell
+& 'artifacts/xt-research/toolchains/msys64/ucrt64/bin/python.exe' -B 'scripts/emulator/xt/evaluate-xt-tosingle-lowexp.py' --run-training --counts 1 --duration 60 --output '<fresh-training-output>'
+& 'artifacts/xt-research/toolchains/msys64/ucrt64/bin/python.exe' -B 'scripts/emulator/xt/evaluate-xt-tosingle-lowexp.py' --run-capacity --counts 1 --duration 60 --output '<fresh-none-capacity-output>'
+```
+
+For a use executable, supply `--phase use`, its new `--state-report`, its new `--assembly-report` and the source-specific `--training-report`. Broader counts or efficiency helper placement are separate quiet observations. No shipping integration or runtime default changes are authorized by these fixtures alone.
+
+
+## Input-distribution sensitivity
+
+The root-reviewed untrained helper has nine decoded x86 instructions on its low-exponent return. The untouched original helper's same low-exponent path has nineteen, including the denormal candidate that the final conditional move discards. On a normal higher exponent, the new helper instead adds six decoded instructions (its extraction, compare, conditional branch and tail jump) before the original twelve-instruction normal path. The rare denormal range likewise retains the original body after that prefix. These are counts from the retained bounded native assembly, not cycles, exclusive CPU share or a speed prediction.
+
+The retained partial-plant operand trace contains about 64 percent low exponents. Wiring nonzero electrical inputs can change that mixture. Even a successful quiet-capacity comparison under the current plant therefore cannot certify a gain under complete sensing. An independent future source-equivalent helper could reuse the already extracted exponent for the original normal and denormal arithmetic, avoiding the repeated extraction and tail jump. That would be a separate candidate with new arithmetic, native-state, actual-code and fresh-profile gates; no such change is applied by this build.
+
+## Fresh profile-use correctness gates
+
+Root's four one-device off/on/on/off training trials all join through ordinary QMP quit with exit0 at `profiles/tosingle-lowexp-training-native-first`. All709 newly emitted profile files are bound to the original source, compiler commands and initially empty candidate-specific directory. Instrumented progress is not a speed measurement. The use build succeeds, and root's `training_binding` rereads every profile payload and confirms that its full inventory remains unchanged after that build.
+
+The actual use helper review is `profiles/tosingle-lowexp-use-assembly-bounded-first/result.json`. The variant remains37 bytes and exactly matches the earlier actual variant code. The original100-byte helper differs at only byte offsets92 and97: the compiler expresses unsigned exponent>=874 as unsigned exponent>873. Both complete bodies, actual PE ranges and raw differences remain retained; no code-byte normalization is used. Normal/denormal arithmetic and the unchanged-input tail delegation remain present. The initial assumption that both bodies would be byte-identical was rejected before any review pass was written.
+
+All six original native use runs pass at `profiles/tosingle-lowexp-use-native-first/result.json`: full parsed records, literal original record bytes and final private NAND are exactly equal. The existing native machine/contact suite also passes twelve assertions under each helper selection at `profiles/tosingle-lowexp-use-interfaces-native-first/result.json`. Both checks preserve original source/runtime/seed identities and all709 training profile payloads.
+
+The use build's178 missing-profile filenames and raw bounds warning remain recorded at `profiles/tosingle-lowexp-use-warning-audit-agent-first`. None of the missing requests names the three edited helper/translator/machine profiles, whose payloads match training. The actual hot/cold instruction-fetch audit at `profiles/tosingle-lowexp-fetch-assembly-audit-agent-second` binds6857 PE bytes: the eight-byte store has explicit remaining-size8 and alignment8 guards; this four-byte fetch produces size4 or split remainders1..3 under the original valid4096-byte page configuration. The runtime mask was not independently sampled, and this audit makes no arbitrary-corrupted-state or universal compiler claim. Diagnostics are preserved rather than suppressed.
+
+Quiet use-build observations completed at `profiles/tosingle-lowexp-use-capacity-x1-first` and `profiles/tosingle-lowexp-use-capacity-x12-first`. Each count has six reference/off/on/on/off/reference controls. Every process joins ordinarily, live original Toolkit reads succeed, all profile/source/runtime inputs remain fixed and no clock deficit is rebased or discarded. These are valid observations; speed acceptance remains false.
+
+At one device, enabled process CPU averages 37.102 seconds per 60-second interval, compared with 38.602 disabled. Reference bookends drift from 39.484 to 44.375 seconds, and enabled maximum interval lag spans 91.745 to 195.584 ms. The apparent small CPU reduction is not a repeatable whole-workload speed proof.
+
+At twelve devices on twelve discovered physical cores, enabled average process CPU is 88.162 and 87.629 percent of one core per unit; disabled is 84.843 and 83.667 percent. The second enabled run's slowest unit reaches only 90.809 percent progress over its measured interval, minimum five-second progress 83.677 percent and maximum interval lag 10.958 seconds. The final reference also has a slow unit at 91.415 percent and 12.575 seconds lag. Some debt already exists at the start of measurement, and all raw samples/phase values remain retained. This candidate does not establish the requested sustained twelve-device result, and its first-branch performance hypothesis is not accepted for integration. Complete analog, physical outputs and the common site clock are still outside this bench workload.

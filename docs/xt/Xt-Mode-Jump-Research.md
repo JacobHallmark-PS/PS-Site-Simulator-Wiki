@@ -1,0 +1,13 @@
+# Memory-mode jump-cache hashing
+
+Status: bounded correctness checks passed; no dependable speed gain, not promoted.
+
+QEMU's jump cache indexes by program counter and then verifies PC, code base, flags and compiler flags. Different e300 instruction/data modes at the same PC therefore compete for one slot. The candidate mixes the original hflags MMU indices (bits 26..31, defined by the existing PPC core) into only the low bits of the existing index. It retains every original tag comparison and slow-path lookup. Table size is unchanged. High page-group bits remain exactly the original hash, so existing page invalidation clears every mode variant. Physical TB invalidation uses the same mode-aware hash for each CPU; relative-PC blocks still clear the entire cache.
+
+Only the XT CPU registered by its machine and XT_MODE_JUMP=1 uses the index change; all other CPUs and the default disabled path retain the original index. The base is corrected virtual-scope memory behavior; the MSR-chain experiment is not included. Original firmware, OS, application, settings, interrupts and instruction timing are unchanged. Native mapping, replacement/self-modifying-code, interrupt/firmware/contact and full-state off/on/off-repeat gates remain required, followed by capacity measurements. This hypothesis has not been established as the bottleneck.
+
+The actual hash-body fixture passed 67,108,864 aligned PC/mode combinations, verifying index bounds, existing page-clear grouping, and unchanged other/disabled CPUs. It compiles the candidate bodies with original cache dimensions; surrounding CPU declarations are stubs. Retained artifact: mode-jump-test/groups-ac_3mpba; output mode-jump-group-first.log. This is not a full TB invalidation or firmware trace proof. Native mapping and self-modifying-code checks follow.
+
+Candidate SHA-256: `5aa223b1a5182a9d11a9a2000f54e4e6511ef93a1a1ff9424d1546cf90cf8e11`. All eight independent mapping variants, instruction replacement, data remap/write and page-remap/self-modifying-code checks passed. Native decrementer delivery passed with the mode hash enabled, including pending-before-EE-enable ordering. All thirteen captured firmware/contact tests passed cleanly in 199.591 seconds. Full-state off/on/off-repeat and matched one/twelve-device capacity checks are running in profiles/mode-jump-first at original shift 1, register fast path off, original pacing and MSR chaining off. No promotion.
+
+All six full strict state records matched. Thirty-second means (one/twelve): off 89.6% / 72.2%; on 87.3% / 73.0%; off repeat 86.9% / 72.9%. The repeat does not support a material fleet gain. The experiment remains separate and disabled; no compiler training or promotion is justified.
