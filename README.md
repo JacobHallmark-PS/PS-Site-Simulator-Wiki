@@ -1,6 +1,6 @@
-# PS Site Simulator
+# PS Site Simulator — Documentation & Engineering Wiki
 
-Internal Windows training simulator for PowerSecure switchgear and paralleling systems, grounded in site construction-document (CD) sets, as-left settings exports, and real OEM controller firmware/HLE. Keep the project, source data, and builds within the organization.
+Internal documentation and engineering wiki for the **PS Site Simulator**, a Windows training simulator for PowerSecure switchgear and paralleling systems grounded in site construction-document (CD) sets, as-left settings exports, and real OEM controller firmware/HLE. Keep the project, source data, and builds within the organization.
 
 ## Goals
 
@@ -10,7 +10,7 @@ Internal Windows training simulator for PowerSecure switchgear and paralleling s
 
 ## Current Progress
 
-Build version is tracked in [scripts/build-version.txt](scripts/build-version.txt) (currently `0.73_exp`). Parity ledgers: **Woodward 70.50%** ([data/woodward-parity.json](data/woodward-parity.json)) and **Beckwith 79.75%** ([data/beckwith-parity.json](data/beckwith-parity.json)).
+Current build: **`0.73_exp`**. Parity ledgers: **Woodward 70.50%** ([Woodward Parity Score](docs/Woodward-parity-score.md)) and **Beckwith 79.75%** ([Beckwith Parity Score](docs/Beckwith-parity-score.md)).
 
 ### Site Packs
 
@@ -34,35 +34,26 @@ Build version is tracked in [scripts/build-version.txt](scripts/build-version.tx
 | Virtual RS-232 (`VirtualUsbSerialServer` + `VirtualTechSerialCable`) | Verified | USB/IP CDC-ACM COM port via `usbip-win2` / `usbser.sys` with straight-through / null-modem / SEL-C662 matrix |
 | Virtual RS-485 & CAN (`VirtualRs485Bus`, `OrdCanBridge`) | Working | Multi-drop RS-485 hub and 250 kbps CAN bridge with decoders and `.pcap` / `.asc` export |
 
-## Build, Test & Packaging
+## Technical Workbook (`wiki/`)
 
-Requires Windows with .NET Framework 4.8 (`csc.exe`). Native C hosts build via MinGW-w64 (`gcc`).
+The `wiki/` folder mirrors the GitHub Wiki tab automatically via `.github/workflows/sync-wiki.yml` when pushed to `main`.
 
-```powershell
-# Default build: compile, parity check, --verify-ui, --verify-clock
-.\scripts\build.ps1
+| Chapter | Scope |
+|---|---|
+| [Workbook Home](wiki/Home.md) | Overview, headline benchmark numbers, and architecture diagram |
+| [01 · QEMU LLE vs. HLE Architecture](wiki/01-QEMU-LLE-vs-HLE-Architecture.md) | Root-cause profiling of full-NAND QEMU TCG vs. static AOT + HLE |
+| [02 · PPC32-to-C Lifter Reference](wiki/02-PPC32-Lifter-Reference.md) | Lifter architecture, all 153 decoded PPC32 opcodes, `XtCpu`, and `dispatch.c` |
+| [03 · Build Pipeline & Targets](wiki/03-Build-Pipeline-and-Targets.md) | SCP extraction, VFS layout, SHA-256 caching, and compiled targets |
+| [04 · HLE Host Runtime Core](wiki/04-HLE-Host-Runtime-Core.md) | Memory map, constants, structs, and runtime C functions |
+| [05 · Complete HLE Import Catalog](wiki/05-HLE-Import-Catalog.md) | Reference for all 280 function imports, external data symbols, and vtable thunks |
+| [06 · Shared-Memory Bus & Peripherals](wiki/06-Shared-Memory-Bus-and-Peripherals.md) | `XtShmBlock` map, 10 kHz eDMA AC synthesis, CAN SPSC rings, and peripheral models |
+| [07 · Host Integration & 18-Unit Fleet](wiki/07-Host-Integration-and-ORD-Fleet.md) | `XtShmLink`, `XtFirmwarePanel`, `OrdCanBridge`, seeding, and fleet map |
+| [08 · Verification & Benchmarks](wiki/08-Verification-and-Benchmarks.md) | Unit tests, fleet/closed-loop verifiers, and 18-unit benchmark tables |
+| [09 · Multi-OEM Firmware Hosts & Virtual Comms](wiki/09-Multi-OEM-Firmware-Hosts-and-Virtual-Comms.md) | Red Lion Crimson 3.2 host, Wintun virtual VLAN, USB/IP virtual RS-232 COM port, and GE Multilin UR `5.x`/`6.x`/`7.x`/`8.x` |
 
-# Full regression suite (required before internal releases or after protection/controller changes)
-.\scripts\build.ps1 -Full
-
-# Compile only
-.\scripts\build.ps1 -SkipTests
-
-# Native firmware/comms hosts
-.\scripts\build-g30-host.ps1
-.\scripts\build-ur8358-host.ps1
-.\scripts\build-redlion-wpcap.ps1
-
-# Windows installer package (artifacts\<ver>\PS-Site-Simulator-Setup-<ver>.exe)
-.\scripts\emulator\build\build-installer.ps1 -SkipEngineBuild
-```
-
-## Documentation
+## Documentation (`docs/`)
 
 - [Version History](docs/Version-History.md) — full chronological release notes from `0.6` through `0.73_exp`.
 - [Controller Parity Handoff](docs/Controller-Parity-Handoff.md) — continuation guide for controller parity work.
 - [Release Records](docs/releases/) — detailed per-release engineering notes.
-- [Reference Library](references/README.md) — source documents, manuals, settings exports, and provenance.
 - [Woodward Parity Score](docs/Woodward-parity-score.md) · [Beckwith Parity Score](docs/Beckwith-parity-score.md) — rubric and scoring method.
-
-Original site source files stay under ignored `private-source/`. Vendor firmware zips are staged strictly outside git under `%LOCALAPPDATA%\PS-Site-Simulator\`.

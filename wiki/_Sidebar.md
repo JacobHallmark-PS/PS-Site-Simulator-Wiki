@@ -1,0 +1,11 @@
+### XT HLE Technical Workbook
+- [Home](Home)
+- [01 · QEMU LLE vs. HLE Architecture](01-QEMU-LLE-vs-HLE-Architecture)
+- [02 · PPC32-to-C Lifter Reference](02-PPC32-Lifter-Reference)
+- [03 · Build Pipeline & Targets](03-Build-Pipeline-and-Targets)
+- [04 · HLE Host Runtime Core](04-HLE-Host-Runtime-Core)
+- [05 · Complete HLE Import Catalog (288+)](05-HLE-Import-Catalog)
+- [06 · Shared-Memory Bus & Peripherals](06-Shared-Memory-Bus-and-Peripherals)
+- [07 · Host Integration & 18-Unit Fleet](07-Host-Integration-and-ORD-Fleet)
+- [08 · Verification & Benchmarks](08-Verification-and-Benchmarks)
+- [09 · Multi-OEM Hosts & Comms](09-Multi-OEM-Firmware-Hosts-and-Virtual-Comms)
